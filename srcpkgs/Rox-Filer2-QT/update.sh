@@ -44,14 +44,10 @@ echo "Update found: $CURRENT_VERSION -> $VERSION"
 URL="https://github.com/$REPO/archive/refs/tags/${LATEST_TAG}.tar.gz"
 
 echo "Calculating checksum..."
-if ! ARCHIVE_CONTENT=$(curl -L --fail-with-body -s "$URL"); then
-    echo "Error: Failed to download archive from $URL"
-    exit 1
-fi
-CHK=$(echo "$ARCHIVE_CONTENT" | sha256sum | awk '{print $1}')
+CHK=$(curl -L -s "$URL" | sha256sum | awk '{print $1}')
 
-if [[ -z "$CHK" ]]; then
-    echo "Error: Failed to calculate checksum."
+if [ -z "$CHK" ]; then
+    echo "Error: Failed to fetch or hash archive."
     exit 1
 fi
 

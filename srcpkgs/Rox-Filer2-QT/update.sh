@@ -54,8 +54,8 @@ fi
 echo "Checksum: $CHK"
 
 # Обновляем шаблон
-sed -i "s/^version=.*/version=\"$VERSION\"/" "$TPL"
-sed -i "s/^checksum=.*/checksum=\"$CHK\"/" "$TPL"
+sed -i "s/^version=.*/version=$VERSION/" "$TPL"
+sed -i "s/^checksum=.*/checksum=$CHK/" "$TPL"
 
 printf 'NEW_VERSION=%s\nOLD_VERSION=%s\n' "$VERSION" "$CURRENT_VERSION" >> "$GITHUB_ENV"
 

@@ -32,7 +32,7 @@ license="GPL-2.0-or-later"
 homepage="https://github.com/josejp2424/Rox-Filer2-QT"
 changelog="https://github.com/josejp2424/Rox-Filer2-QT/releases"
 distfiles="https://github.com/josejp2424/Rox-Filer2-QT/archive/refs/tags/v${version}-QT.tar.gz"
-checksum="27862ccdcd5130426900a8f2e86668867b59e533449b7d473e53c48bfbf8aaac"
+checksum="e69f93eda4081b3ad5b3a8cf41bc711d1c7c2145633f1db0eaedf62db77dd31b"
 
 do_install() {
 	# cmake install

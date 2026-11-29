@@ -1,6 +1,6 @@
 # Template file for 'Rox-Filer2-QT'
 pkgname=Rox-Filer2-QT
-version=1.0.16
+version=1.0.18
 revision=1
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr -G Ninja"
@@ -32,7 +32,7 @@ license="GPL-2.0-or-later"
 homepage="https://github.com/josejp2424/Rox-Filer2-QT"
 changelog="https://github.com/josejp2424/Rox-Filer2-QT/releases"
 distfiles="https://github.com/josejp2424/Rox-Filer2-QT/archive/refs/tags/v${version}-QT.tar.gz"
-checksum=27862ccdcd5130426900a8f2e86668867b59e533449b7d473e53c48bfbf8aaac
+checksum=c154eae2f86e9725c77ac5edbd09a466bd62c2e5a8d3f2c04dfb3549ce75a9ff
 
 do_install() {
 	# cmake install

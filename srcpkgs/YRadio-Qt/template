@@ -1,6 +1,6 @@
 # Template file for 'YRadio-Qt'
 pkgname=YRadio-Qt
-version=1.0.8
+version=1.0.9
 revision=1
 wrksrc="YRadio-Qt-${version}"
 depends="mpv alsa-utils pulseaudio-utils python3 python3-pyside6 python3-pyside6-gui python3-pyside6-widgets"
@@ -9,7 +9,7 @@ maintainer="Sofiya <sofija.p2018@gmail.com>"
 license="MIT"
 homepage="https://github.com/sofijacom/YRadio-Qt"
 distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
-checksum="a0125b88c8a6422b819b05efb153f50676e0175e6a3bc6fac5a0ba92c976c757"
+checksum=e15787024b531e2b93f97b868e3a2914431cc9187e395fa91c5fefbfc8ca17bf
 
 do_install() {
 	# Program: .py, .lua, playlists, icons

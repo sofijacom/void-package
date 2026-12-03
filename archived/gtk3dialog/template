@@ -1,0 +1,29 @@
+# Template file for 'gtkdialog'
+pkgname=gtk3dialog
+version=0.8.5
+revision=1
+timestamp=e
+build_style=meson
+configure_args="--prefix=/usr -Dgtkver=3"
+hostmakedepends="
+	pkg-config 
+	meson 
+	ninja 
+	subversion 
+	bison 
+	flex 
+	texinfo
+	"
+makedepends="
+	glib-devel
+	gtk+3-devel
+	libnotify-devel
+	vte3-devel
+	gtk-layer-shell-devel
+	"
+short_desc="A small utility for fast and easy GUI building"
+maintainer="Sofiya <sofiya@v.org>"
+license="GPL-2.0-only"
+homepage="https://github.com/puppylinux-woof-CE/gtkdialog"
+distfiles="https://github.com/puppylinux-woof-CE/gtkdialog/archive/${version}e.tar.gz"
+checksum="93561ed4042c113b85aa5550f51ae4e6980a5de6e083db5c358d6fc2fb2feb0a"

@@ -1,0 +1,162 @@
+--- a/src/signals.c	2026-12-01 22:53:51.061664450 +0800
++++ b/src/signals.c	2026-12-01 23:22:45.904994178 +0800
+@@ -302,6 +302,13 @@
+ gboolean on_any_widget_button_pressed(GtkWidget *widget,
+ 	GdkEventButton *event, AttributeSet *Attr)
+ {
++	/* A GtkTreeView also receives the events of its column header resize
++	 * areas. Dragging a column divider is not a click on the tree, so
++	 * don't run the user's actions for those events. */
++	if (GTK_IS_TREE_VIEW(widget) &&
++		event->window != gtk_tree_view_get_bin_window(GTK_TREE_VIEW(widget)))
++		return FALSE;
++
+ 	gchar *ptrx = g_strdup_printf("%.0f", event->x);
+ 	gchar *ptry = g_strdup_printf("%.0f", event->y);
+ 	gchar *ptrmod = g_strdup_printf("%u", event->state);
+@@ -353,6 +360,21 @@
+ gboolean on_any_widget_button_released(GtkWidget *widget,
+ 	GdkEventButton *event, AttributeSet *Attr)
+ {
++	/* A GtkTreeView also receives the events of its column header resize
++	 * areas. Dragging a column divider is not a click on the tree, so
++	 * don't run the user's actions for those events. */
++	if (GTK_IS_TREE_VIEW(widget) &&
++		event->window != gtk_tree_view_get_bin_window(GTK_TREE_VIEW(widget)))
++		return FALSE;
++
++	/* A release over empty space below the last row is not a click on an
++	 * entry; $TREE would still hold the previously selected row, so the
++	 * actions would run again for it. */
++	if (GTK_IS_TREE_VIEW(widget) &&
++		!gtk_tree_view_get_path_at_pos(GTK_TREE_VIEW(widget),
++			(gint)event->x, (gint)event->y, NULL, NULL, NULL, NULL))
++		return FALSE;
++
+ 	gchar *ptrx = g_strdup_printf("%.0f", event->x);
+ 	gchar *ptry = g_strdup_printf("%.0f", event->y);
+ 	gchar *ptrmod = g_strdup_printf("%u", event->state);
+--- a/src/widget_tree.c	2026-12-01 22:53:51.061511738 +0800
++++ b/src/widget_tree.c	2026-12-02 06:19:16.801363455 +0800
+@@ -63,6 +63,13 @@
+ static void widget_tree_pixmap_column_cell_layout_function(
+ 	GtkCellLayout *cell_layout, GtkCellRenderer *cell,
+ 	GtkTreeModel *tree_model, GtkTreeIter *iter, GtkTreeView *treeview);
++static gboolean widget_tree_header_button_press(GtkWidget *widget,
++	GdkEventButton *event, gpointer data);
++static gboolean widget_tree_header_button_release(GtkWidget *widget,
++	GdkEventButton *event, gpointer data);
++static gboolean widget_tree_deselect_button_release(GtkWidget *widget,
++	GdkEventButton *event, gpointer data);
++static gboolean widget_tree_deselect_timeout(gpointer data);
+ gboolean widget_tree_changed_callback(GtkTreeSelection *treeselection,
+ 	variable *var);
+ gint widget_tree_natcmp(GtkTreeModel *model, GtkTreeIter *a,
+@@ -566,6 +573,22 @@
+ 		selection = gtk_tree_view_get_selection(GTK_TREE_VIEW(var->Widget));
+ 		g_signal_connect(selection, "changed",
+ 			G_CALLBACK(widget_tree_changed_callback), (gpointer)var);
++		/* Pressing on a column divider (to resize) makes GTK focus the
++		 * tree view, which can select the first row if nothing is
++		 * selected. Disable selection for the duration of the resize. */
++		g_signal_connect(G_OBJECT(var->Widget), "button-press-event",
++			G_CALLBACK(widget_tree_header_button_press), NULL);
++		g_signal_connect(G_OBJECT(var->Widget), "button-release-event",
++			G_CALLBACK(widget_tree_header_button_release), NULL);
++		/* Optional custom attribute: deselect the clicked row once the
++		 * button-release-event actions have finished */
++		if (var->widget_tag_attr &&
++			(value = get_tag_attribute(var->widget_tag_attr,
++			"deselect-after-actions")) &&
++			((strcasecmp(value, "true") == 0) ||
++			(strcasecmp(value, "yes") == 0) || (atoi(value) == 1)))
++			g_signal_connect(G_OBJECT(var->Widget), "button-release-event",
++				G_CALLBACK(widget_tree_deselect_button_release), NULL);
+ 	}
+ 
+ 	if (var->widget_tag_attr) {
+@@ -1360,6 +1383,84 @@
+ }
+ 
+ /***********************************************************************
++ * Header (column divider) press/release                               *
++ ***********************************************************************/
++
++static gboolean widget_tree_header_button_press(GtkWidget *widget,
++	GdkEventButton *event, gpointer data)
++{
++	GtkTreeSelection *selection;
++
++	if (event->window == gtk_tree_view_get_bin_window(GTK_TREE_VIEW(widget)))
++		return FALSE;
++
++	/* This runs before GTK's own handler, which starts the resize and
++	 * focuses the tree view. If nothing is selected, GTK would select the
++	 * first row when focusing, so disable selection until the release.
++	 * If something is already selected GTK leaves it alone. */
++	selection = gtk_tree_view_get_selection(GTK_TREE_VIEW(widget));
++	if (gtk_tree_selection_count_selected_rows(selection) == 0 &&
++		gtk_tree_selection_get_mode(selection) != GTK_SELECTION_NONE) {
++		g_object_set_data(G_OBJECT(widget), "gtkdialog-header-saved-mode",
++			GINT_TO_POINTER(gtk_tree_selection_get_mode(selection) + 1));
++		gtk_tree_selection_set_mode(selection, GTK_SELECTION_NONE);
++	}
++
++	return FALSE;
++}
++
++static gboolean widget_tree_header_button_release(GtkWidget *widget,
++	GdkEventButton *event, gpointer data)
++{
++	GtkTreeSelection *selection;
++	gint saved;
++
++	if (event->window == gtk_tree_view_get_bin_window(GTK_TREE_VIEW(widget)))
++		return FALSE;
++
++	/* This must NOT be connected "after": GTK's handler for the end of a
++	 * column resize returns TRUE, which stops any later handlers. */
++	saved = GPOINTER_TO_INT(g_object_get_data(G_OBJECT(widget),
++		"gtkdialog-header-saved-mode"));
++	if (saved) {
++		g_object_set_data(G_OBJECT(widget), "gtkdialog-header-saved-mode", NULL);
++		selection = gtk_tree_view_get_selection(GTK_TREE_VIEW(widget));
++		gtk_tree_selection_set_mode(selection, saved - 1);
++	}
++
++	return FALSE;
++}
++
++/***********************************************************************
++ * Deselect after actions (deselect-after-actions="true")              *
++ ***********************************************************************/
++
++static gboolean widget_tree_deselect_timeout(gpointer data)
++{
++	GtkWidget *widget = GTK_WIDGET(data);
++
++	gtk_tree_selection_unselect_all(
++		gtk_tree_view_get_selection(GTK_TREE_VIEW(widget)));
++	g_object_unref(widget);
++
++	return FALSE;
++}
++
++static gboolean widget_tree_deselect_button_release(GtkWidget *widget,
++	GdkEventButton *event, gpointer data)
++{
++	if (event->window != gtk_tree_view_get_bin_window(GTK_TREE_VIEW(widget)))
++		return FALSE;
++
++	/* The actions run synchronously, either before or after this handler,
++	 * and GTK may still re-select a row (focus changes when a popup window
++	 * closes), so deselect shortly after everything has settled */
++	g_timeout_add(150, widget_tree_deselect_timeout, g_object_ref(widget));
++
++	return FALSE;
++}
++
++/***********************************************************************
+  * Changed Callback                                                    *
+  ***********************************************************************/
+ 

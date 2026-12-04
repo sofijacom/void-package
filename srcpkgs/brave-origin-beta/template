@@ -1,6 +1,6 @@
 # Template file for 'brave-origin-beta'
 pkgname=brave-origin-beta
-version=1.101.59
+version=1.102.61
 revision=1
 archs="x86_64"
 create_wrksrc=yes
@@ -11,7 +11,7 @@ license="MPL-2.0"
 homepage="https://www.brave.com/"
 changelog="https://brave.com/latest/"
 distfiles="https://github.com/brave/brave-browser/releases/download/v${version}/brave-origin-beta-${version}-1.x86_64.rpm"
-checksum="fb81d8b93cd97275806d786b2147d321ca3fb0564c7c6f1971173cbf8671f996"
+checksum="4aa3382f63f3a4e3159b331ce9274988e72e00b7d73b6b469d483b290702f567"
 
 do_install() {
 

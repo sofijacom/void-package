@@ -23,7 +23,7 @@ do_install() {
 		"${DESTDIR}/usr/bin/yradio_qt"
 
 	# .desktop and icons
-	vinstall usr/share/applications/YRadio-QT.desktop 644 usr/share/applications
+	vinstall usr/share/applications/YRadio-Qt.desktop 644 usr/share/applications
 	for f in usr/share/pixmaps/*.png; do
 		vinstall "$f" 644 usr/share/pixmaps
 	done

@@ -93,6 +93,7 @@ sudo xbps-install -S
 | Rox-Filer2-QT (file manager)        | https://github.com/josejp2424/Rox-Filer2-QT       | ✔️ |
 | SeaMonkey ( Web-browser )           | https://www.seamonkey-project.org/                | ✔️ |
 | SmartGit                            | https://www.smartgit.dev/                         | ✔️ |
+| termv-gui ( IP-TV player )          | https://github.com/sofijacom/TermV-GUI            | ✔️ |
 | Waterfox-browser                    | https://www.waterfox.net/                         | ✔️ |
 | Yandex-browser ( stable )           | https://repo.yandex.ru/                           | ✔️ |
 | YRadio-Qt ( Radio player )          | https://github.com/sofijacom/YRadio-Qt            | ✔️ |

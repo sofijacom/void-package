@@ -1,0 +1,21 @@
+# Template file for 'termv-gui'
+pkgname=termv-gui
+version=1.0.1
+revision=1
+wrksrc="TermV-GUI-${version}"
+depends="mpv python3 python3-pyside6 python3-pyside6-gui
+ python3-pyside6-widgets python3-pyside6-network python3-pyside6-svg"
+short_desc="Graphical IPTV channel browser (iptv-org) using mpv"
+maintainer="Sofiya <sofija.p2018@gmail.com>"
+license="MIT"
+homepage="https://github.com/sofijacom/TermV-GUI"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=94a17fc051a7f32d69f03c323ad24e34003f5c6b9672043840efd3ff15f97a87
+
+do_install() {
+	vbin termv-gui.py termv-gui
+	vinstall termv-gui.png 644 usr/share/icons/hicolor/48x48/apps termv-gui.png
+	sed -i 's|^Exec=.*|Exec=termv-gui|' termv-gui.desktop
+	vinstall termv-gui.desktop 644 usr/share/applications
+	vlicense LICENSE
+}

@@ -1,7 +1,7 @@
 # Template file for 'palemoon'
 
 pkgname=palemoon
-version=35.0.3
+version=35.1.0
 revision=1
 archs="x86_64"
 short_desc="Open Source, Goanna-based web browser"
@@ -10,7 +10,7 @@ license="MPL-2.0"
 homepage="https://www.palemoon.org/"
 changelog="https://www.palemoon.org/releasenotes.shtml"
 distfiles="https://rm-eu.palemoon.org/release/palemoon-${version}.linux-x86_64-gtk3.tar.xz"
-checksum="3bc53225ee934a59bc3b6817fa20f4b1b87506275aa656ae15b2222e42de7ea4"
+checksum="f535ba10712eeb301f6f81c662ffeca21d21c854c54fe4308a53e3e5708ed290"
 nopie=yes
 
 do_install() {

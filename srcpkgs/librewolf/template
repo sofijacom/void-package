@@ -1,6 +1,6 @@
 # Template file for 'librewolf'
 pkgname=librewolf
-version=161.0.1
+version=162.0
 timestamp=1
 revision=1
 archs="x86_64"
@@ -15,7 +15,7 @@ homepage="https://librewolf.net/"
 changelog="https://codeberg.org/librewolf/-/packages/generic/librewolf/"
 distfiles="https://dl.librewolf.net/librewolf/${version}-${timestamp}/librewolf-${version}-${timestamp}-linux-x86_64-package.tar.xz"
 # distfiles="https://codeberg.org/api/packages/librewolf/generic/librewolf/${version}-${timestamp}/librewolf-${version}-${timestamp}-linux-x86_64-package.tar.xz"
-checksum=64ab7bae36d4ed0a1c23b96fe4334b42abe7bbc05733898aa5822f95eb5e5ed6
+checksum=ad4f4eacec638b978f1b664bfe20557b9f5126ba3cdf24c39b06f67963c2d4b5
 wrksrc=librewolf
 nostrip=yes
 

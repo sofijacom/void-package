@@ -1,6 +1,6 @@
 # Template file for 'termv-gui'
 pkgname=termv-gui
-version=1.0.2
+version=1.0.3
 revision=1
 wrksrc="TermV-GUI-${version}"
 depends="mpv python3 python3-pyside6 python3-pyside6-gui
@@ -10,7 +10,7 @@ maintainer="Sofiya <sofija.p2018@gmail.com>"
 license="MIT"
 homepage="https://github.com/sofijacom/TermV-GUI"
 distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
-checksum=77eb5164387eb97dda43a093cf8cbacc1d724abb0aa0fd8894c63393232478b3
+checksum=4445bc231b231dc6efa2f2f0ed3616ecbac290bbbf54b0b123f00ec1f824107b
 
 do_install() {
 	vbin termv-gui.py termv-gui

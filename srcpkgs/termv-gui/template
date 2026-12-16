@@ -4,7 +4,7 @@ version=1.0.3
 revision=1
 wrksrc="TermV-GUI-${version}"
 depends="mpv python3 python3-pyside6 python3-pyside6-gui
- python3-pyside6-widgets python3-pyside6-network python3-pyside6-svg"
+ python3-pyside6-widgets python3-pyside6-svg"
 short_desc="Graphical IPTV channel browser (iptv-org) using mpv"
 maintainer="Sofiya <sofija.p2018@gmail.com>"
 license="MIT"

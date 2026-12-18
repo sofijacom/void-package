@@ -1,6 +1,6 @@
 # Template file for 'hardinfo2'
 pkgname=hardinfo2
-version=2.3.4
+version=2.3.7
 revision=1
 build_style=cmake
 configure_args="-DHARDINFO2_LIBSOUP3=1 -DHARDINFO2_QT6=1 -DHARDINFO2_VK=0"
@@ -13,5 +13,5 @@ maintainer="Sofiya <sofiya@v.org>"
 license="GPL-2.0-or-later"
 homepage="https://github.com/hardinfo2/hardinfo2"
 distfiles="https://github.com/hardinfo2/hardinfo2/archive/refs/tags/release-${version}.tar.gz"
-checksum="6cdbfc2018f7a64b4b54205350e6d1f1b4c19ea53e692015f946573568b2000e"
+checksum="3d095c81efce36fa4637dce20b9c3cb8ceca435d025c029fc95e224de95f1d69"
 lib32disabled=yes

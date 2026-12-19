@@ -15,7 +15,7 @@ license="WTFPL AND BSD-3-Clause"
 homepage="https://github.com/javiercplus/iruka-xbps"
 #distfiles="https://github.com/javiercplus/iruka-xbps/archive/refs/tags/${_tarver}.tar.gz"
 distfiles="https://github.com/javiercplus/iruka-xbps/releases/download/${version}/iruka-xbps-${version}.tar.gz"
-checksum=d5558cd419c8d46bdc958064cb97f963d1ea793866414c025906ec15033512ed
+checksum=b9ec311c0fd4327402fed6c20a3939634a6987d96a70345a0d3b7884cc55a97e
 
 post_install() {
     vlicense LICENSE

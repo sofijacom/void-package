@@ -1,0 +1,24 @@
+# Template file for 'luvarek-theme-creator'
+pkgname=luvarek-theme-creator
+version=1.0.0
+revision=1
+_commit=7296a6a6c892af7ceed03b92c21d9db9a653dadc
+build_style=cmake
+# CTest is included unconditionally, so BUILD_TESTING must be turned off here.
+configure_args="-DBUILD_TESTING=OFF
+ -DCMAKE_INSTALL_DOCDIR=share/doc/${pkgname}"
+hostmakedepends="pkg-config qt6-base"
+makedepends="qt6-base-devel libarchive-devel"
+# python3: neon-variant.py / xcursor-light.py (stdlib only) for icon variants.
+# gtk+3: luvarek-studio-gtk-probe loads libgtk-3.so.0 at runtime (dlopen),
+# so xbps-src cannot detect it. Neon-Luvarek (luvarek-artwork) is needed to
+# generate icon variants.
+depends="python3 gtk+3"
+short_desc="Standalone theme creator for the LUVAREK desktop"
+maintainer="Sofiya <sofija.p2018@gmail.com>"
+license="GPL-3.0-or-later, LGPL-2.1-or-later"
+homepage="https://github.com/josejp2424/Luvarek-Theme-Creator"
+# Upstream has no release tags yet: the source is pinned to a commit.
+distfiles="${homepage}/archive/${_commit}.tar.gz"
+checksum=90bcc71e0b9620aff2c7742d26c42c640b0eea26c063898fe347dea331c07880
+wrksrc="Luvarek-Theme-Creator-${_commit}"

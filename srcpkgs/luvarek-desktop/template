@@ -1,0 +1,49 @@
+# Template file for 'luvarek-desktop'
+pkgname=luvarek-desktop
+version=0.1.4
+revision=2
+build_style=cmake
+# Tests need Xvfb/dbus/ffmpeg etc., so they are disabled for the package build.
+configure_args="-DBUILD_TESTING=OFF -DLUVAREK_TRANSLATIONS=ON"
+hostmakedepends="pkg-config qt6-base qt6-tools"
+makedepends="qt6-base-devel qt6-multimedia-devel libxcb-devel
+ xcb-util-cursor-devel libX11-devel libxkbcommon-devel polkit-devel
+ vulkan-loader-devel MesaLib-devel"
+# xrandr/xrdb/setxkbmap are run by luvarek-settingsd and luvarek-config,
+# qt6-svg provides the SVG icon engine used by the panel and the menu.
+# Optional (not pulled in): Rox-Filer2-QT (desktop icons), xsettingsd,
+# xss-lock, i3lock, ffmpeg, upower, brightnessctl, pulseaudio-utils.
+depends="dbus polkit qt6-svg xrandr xrdb setxkbmap xdg-utils
+ luvarek-artwork>=${version}_${revision}"
+short_desc="LUVAREK desktop environment (Qt6/X11) by Essora Project"
+maintainer="Sofiya <sofija.p2018@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/josejp2424/luvarek-desktop"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=eb9b90bbe1f8c78a3db1012001d1cfc4e74036c96ff7b7ad779432691928f388
+# Same file as Debian's conffiles entry for /etc/xdg/autostart.
+conf_files="/etc/xdg/autostart/luvarek-settingsd.desktop"
+# The build generates the GTK3 themes with luvarek-gtk-theme-gen, a binary
+# built for the target that is executed during the build.
+nocross="runs a freshly built helper binary (luvarek-gtk-theme-gen) at build time"
+
+subpackages="luvarek-artwork"
+
+post_install() {
+	# APT hook that refreshes the menu after apt/dpkg runs: Debian only.
+	rm -rf ${DESTDIR}/etc/apt
+}
+
+luvarek-artwork_package() {
+	short_desc="LUVAREK desktop artwork: icons, GTK3 themes and global themes"
+	# Neon-Luvarek inherits colour action/status icons from Papirus.
+	depends="papirus-icon-theme librsvg"
+	pkg_install() {
+		vmove usr/share/icons/Luvarek-Dark-Teal
+		vmove usr/share/icons/Neon-Luvarek
+		vmove usr/share/icons/Neon-Marge
+		vmove usr/share/themes
+		vmove usr/share/luvarek/global-themes
+		vmove usr/share/doc/luvarek-artwork
+	}
+}

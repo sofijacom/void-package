@@ -1,7 +1,7 @@
 # Template file for 'brave-browser'
 
 pkgname=brave-browser
-version=1.101.66
+version=1.101.67
 revision=1
 archs="x86_64"
 makedepends="unzip"
@@ -11,7 +11,7 @@ license="Mozilla Public License Version 2.0"
 homepage="https://www.brave.com/"
 changelog="https://www.brave.com/latest/"
 distfiles="https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser-${version}-linux-amd64.zip"
-checksum=349d5d32b32e9ef711321a6774b65ff90e86a8ebc5355dc26b4997462ecaed62
+checksum=5d4eea4e935fae41d41845c6ec176ebd8faafdc34d40083943d32a3914558062
 
 do_extract() {
   unzip "${XBPS_SRCDISTDIR}/${pkgname}-${version}/brave-browser-${version}-linux-amd64.zip" -x "cron/*" -d ${wrksrc}

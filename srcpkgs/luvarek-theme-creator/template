@@ -8,7 +8,7 @@ build_style=cmake
 configure_args="-DBUILD_TESTING=OFF
  -DCMAKE_INSTALL_DOCDIR=share/doc/${pkgname}"
 hostmakedepends="pkg-config qt6-base"
-makedepends="qt6-base-devel libarchive-devel"
+makedepends="qt6-base-devel qt6-svg-devel libarchive-devel"
 # python3: neon-variant.py / xcursor-light.py (stdlib only) for icon variants.
 # gtk+3: luvarek-studio-gtk-probe loads libgtk-3.so.0 at runtime (dlopen),
 # so xbps-src cannot detect it. Neon-Luvarek (luvarek-artwork) is needed to

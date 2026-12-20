@@ -72,6 +72,10 @@ sudo xbps-install -S
 | hypnotix ( IPTV )                   | https://github.com/linuxmint/hypnotix             | 🔐 |
 | iruka-xbps                          | https://github.com/javiercplus/iruka-xbps         | ✔️ |
 | LibreWolf ( Web browser )           | https://librewolf.net/                            | ✔️ |
+| luvarek-artwork                     | https://github.com/josejp2424/luvarek-desktop     | ✔️ |
+| luvarek-desktop (desktop)           | https://github.com/josejp2424/luvarek-desktop     | ✔️ |
+| luvarek-essora-theme                | https://github.com/josejp2424/luvarek-desktop     | ✔️ |
+| luvarek-theme-creator               |https://github.com/josejp2424/Luvarek-Theme-Creator| ✔️ |
 | ly                                  | https://codeberg.org/fairyglade/ly                | ✔️ |
 | Microsoft-edge ( Web browser )      | https://github.com/NDViet/microsoft-edge-stable   | ✔️ |
 | Mullvad-browser                     | https://github.com/mullvad/mullvad-browser        | ✔️ |

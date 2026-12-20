@@ -2,7 +2,7 @@
 pkgname=luvarek-theme-creator
 version=1.2.0
 revision=1
-_commit=7296a6a6c892af7ceed03b92c21d9db9a653dadc
+# _commit=7296a6a6c892af7ceed03b92c21d9db9a653dadc
 build_style=cmake
 # CTest is included unconditionally, so BUILD_TESTING must be turned off here.
 configure_args="-DBUILD_TESTING=OFF
@@ -19,6 +19,6 @@ maintainer="Sofiya <sofija.p2018@gmail.com>"
 license="GPL-3.0-or-later, LGPL-2.1-or-later"
 homepage="https://github.com/josejp2424/Luvarek-Theme-Creator"
 # Upstream has no release tags yet: the source is pinned to a commit.
-distfiles="${homepage}/archive/${_commit}.tar.gz"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
 checksum=7a8636edd7458efec9ae69d4d0fd2861ef8d44cb2ee582d4fd372fca8e80cc64
 wrksrc="Luvarek-Theme-Creator-${_commit}"

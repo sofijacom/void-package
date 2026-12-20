@@ -1,5 +1,4 @@
 # Template file for 'luvarek-desktop'
-
 pkgname=luvarek-desktop
 version=0.1.7
 revision=1
@@ -23,13 +22,11 @@ license="GPL-3.0-or-later"
 homepage="https://github.com/josejp2424/luvarek-desktop"
 distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
 checksum=15bfa47dd11d4281ad022b098e27d5235d4642a08c31163d79ba4258b0b5eecf
-# Same file as Debian's conffiles entry for /etc/xdg/autostart.
-# conf_files="/etc/xdg/autostart/luvarek-settingsd.desktop" / no more
 # The build generates the GTK3 themes with luvarek-gtk-theme-gen, a binary
 # built for the target that is executed during the build.
 nocross="runs a freshly built helper binary (luvarek-gtk-theme-gen) at build time"
 
-subpackages="luvarek-artwork"
+subpackages="luvarek-essora-theme luvarek-artwork"
 
 post_install() {
 	# APT hook that refreshes the menu after apt/dpkg runs: Debian only.
@@ -42,10 +39,36 @@ luvarek-artwork_package() {
 	depends="papirus-icon-theme librsvg"
 	pkg_install() {
 		vmove usr/share/icons/Luvarek-Dark-Teal
+		vmove usr/share/icons/Luvarek-Essence-Black
+		vmove usr/share/icons/Luvarek-Essence-Blue
+		vmove usr/share/icons/Luvarek-Essence-Forest
+		vmove usr/share/icons/Luvarek-Essence-Mint
+		vmove usr/share/icons/Luvarek-Essence-Orange
+		vmove usr/share/icons/Luvarek-Essence-Pink
+		vmove usr/share/icons/Luvarek-Essence-Red
+		vmove usr/share/icons/Luvarek-Essence-Silver
+		vmove usr/share/icons/Luvarek-Essence-Teal
+		vmove usr/share/icons/Luvarek-Essence-Violet
+		vmove usr/share/icons/Luvarek-Essence-White
+		vmove usr/share/icons/Luvarek-Essence-Yellow
 		vmove usr/share/icons/Neon-Luvarek
 		vmove usr/share/icons/Neon-Marge
 		vmove usr/share/themes
 		vmove usr/share/luvarek/global-themes
+		vmove usr/share/luvarek/decorations
 		vmove usr/share/doc/luvarek-artwork
+	}
+}
+
+luvarek-essora-theme_package() {
+	short_desc="LUVAREK Essora standalone theme (GTK3, icons, global theme, wallpaper)"
+	# The icon theme inherits Neon-Luvarek (luvarek-artwork) and Papirus-Dark.
+	depends="luvarek-artwork>=${version}_${revision} papirus-icon-theme"
+	pkg_install() {
+		vmove usr/share/themes/Luvarek-Essora
+		vmove usr/share/icons/Luvarek-Essora
+		vmove usr/share/luvarek/global-themes/luvarek-essora
+		vmove usr/share/luvarek/decorations/luvarek-essora
+		vmove usr/share/backgrounds/luvarek-essora.jpg
 	}
 }

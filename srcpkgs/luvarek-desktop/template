@@ -7,9 +7,10 @@ build_style=cmake
 # Tests need Xvfb/dbus/ffmpeg etc., so they are disabled for the package build.
 configure_args="-DBUILD_TESTING=OFF -DLUVAREK_TRANSLATIONS=ON"
 hostmakedepends="pkg-config qt6-base qt6-tools"
-makedepends="qt6-base-devel qt6-multimedia-devel libxcb-devel
- xcb-util-cursor-devel libX11-devel libxkbcommon-devel polkit-devel
- vulkan-loader-devel MesaLib-devel"
+makedepends="qt6-base-devel qt6-multimedia-devel qt6-svg-devel libxcb-devel
+ xcb-util-cursor-devel libX11-devel libXcomposite-devel libXdamage-devel
+ libXfixes-devel libXrender-devel libXrandr-devel libxkbcommon-devel
+ polkit-devel vulkan-loader-devel MesaLib-devel"
 # xrandr/xrdb/setxkbmap are run by luvarek-settingsd and luvarek-config,
 # qt6-svg provides the SVG icon engine used by the panel and the menu.
 # Optional (not pulled in): Rox-Filer2-QT (desktop icons), xsettingsd,

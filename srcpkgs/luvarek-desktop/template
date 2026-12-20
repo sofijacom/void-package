@@ -1,7 +1,7 @@
 # Template file for 'luvarek-desktop'
 
 pkgname=luvarek-desktop
-version=0.1.4
+version=0.1.7
 revision=1
 build_style=cmake
 # Tests need Xvfb/dbus/ffmpeg etc., so they are disabled for the package build.
@@ -21,7 +21,7 @@ maintainer="Sofiya <sofija.p2018@gmail.com>"
 license="GPL-3.0-or-later"
 homepage="https://github.com/josejp2424/luvarek-desktop"
 distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
-checksum=eb9b90bbe1f8c78a3db1012001d1cfc4e74036c96ff7b7ad779432691928f388
+checksum=15bfa47dd11d4281ad022b098e27d5235d4642a08c31163d79ba4258b0b5eecf
 # Same file as Debian's conffiles entry for /etc/xdg/autostart.
 conf_files="/etc/xdg/autostart/luvarek-settingsd.desktop"
 # The build generates the GTK3 themes with luvarek-gtk-theme-gen, a binary

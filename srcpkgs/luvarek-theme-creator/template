@@ -21,4 +21,4 @@ homepage="https://github.com/josejp2424/Luvarek-Theme-Creator"
 # Upstream has no release tags yet: the source is pinned to a commit.
 distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
 checksum=7a8636edd7458efec9ae69d4d0fd2861ef8d44cb2ee582d4fd372fca8e80cc64
-wrksrc="Luvarek-Theme-Creator-${_commit}"
+wrksrc="Luvarek-Theme-Creator-${version}"

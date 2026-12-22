@@ -1,10 +1,10 @@
 # Template file for 'gtkdialog'
 pkgname=gtk3dialog
 version=0.8.5
-revision=1
+revision=2
 timestamp=e
 build_style=meson
-configure_args="--prefix=/usr -Dgtkver=3"
+configure_args="--prefix=/usr -Dgtkver=3 -Dbash=true"
 hostmakedepends="
 	pkg-config 
 	meson 
@@ -21,6 +21,7 @@ makedepends="
 	vte3-devel
 	gtk-layer-shell-devel
 	"
+depends="bash"  
 short_desc="A small utility for fast and easy GUI building"
 maintainer="Sofiya <sofiya@v.org>"
 license="GPL-2.0-only"

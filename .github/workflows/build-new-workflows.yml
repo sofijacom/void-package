@@ -117,9 +117,16 @@ jobs:
           root="masterdir-$ARCH"
           mkdir -p "$root/etc/xbps.d"
           cp /usr/share/xbps.d/*-repository-*.conf "$root/etc/xbps.d/"
-          trap 'umount "$root/proc" "$root/dev" "$root/sys" 2>/dev/null || true' EXIT
+          cleanup() {
+            for fs in proc dev sys; do
+              if mountpoint -q "$root/$fs"; then umount -l "$root/$fs"; fi
+            done
+          }
+          trap cleanup EXIT
           for fs in proc dev sys; do mount --bind "/$fs" "$root/$fs"; done
           chroot "$root" xbps-install -Sy gawk
+          # Отмонтировать до chown, иначе он полезет в /proc, /dev и /sys
+          cleanup
           chown -R builder:builder "$root"
 
       - name: 📋 Identify packages

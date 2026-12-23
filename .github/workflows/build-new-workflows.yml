@@ -167,6 +167,23 @@ jobs:
               | xargs sudo -Eu builder ./xbps-src sort-dependencies > /tmp/templates
           fi
 
+          # Пропускаем то, что уже опубликовано с той же version_revision
+          if [ -z "$MANUAL" ]; then
+            : > /tmp/todo
+            for pkg in $(cat /tmp/templates); do
+              info=$(sudo -Eu builder ./xbps-src -A "$ARCH" show "$pkg" || true)
+              ver=$(awk '$1=="version:"{print $2}' <<<"$info")
+              rev=$(awk '$1=="revision:"{print $2}' <<<"$info")
+              file="hostdir/binpkgs/$pkg-${ver}_${rev}"
+              if [ -f "$file.$ARCH.xbps" ] || [ -f "$file.noarch.xbps" ]; then
+                echo "⏭️ $pkg-${ver}_${rev} уже есть, пропускаю"
+              else
+                echo "$pkg" >> /tmp/todo
+              fi
+            done
+            mv /tmp/todo /tmp/templates
+          fi
+
           echo "📋 К сборке:"
           cat /tmp/templates
           echo "base=$base" >> "$GITHUB_OUTPUT"

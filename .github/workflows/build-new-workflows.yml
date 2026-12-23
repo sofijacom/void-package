@@ -49,6 +49,7 @@ jobs:
 
     steps:
       - name: 🧰 Prep container
+        shell: sh # bash в образе ещё нет, он ставится здесь
         run: |
           mkdir -p /etc/xbps.d
           cp /usr/share/xbps.d/*-repository-*.conf /etc/xbps.d/

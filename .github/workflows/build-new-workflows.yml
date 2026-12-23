@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       packages:
-        description: "Пакеты через пробел (пусто — всё изменённое)"
+        description: "Space-separated packages (leave empty to select all modified packages)"
         required: false
         default: ""
   push:

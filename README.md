@@ -10,7 +10,7 @@
 ##### ⮞⮞【 `Unofficial package repository` 】⮜⮜
 
 [![Platform](https://img.shields.io/badge/platform-Void%20Linux-478061?logo=linux&colorA=363a4f)](#)
-[![x85_64-glibc](https://img.shields.io/badge/x86__64-glibc-478061?style=badge&colorA=363a4f)](#)
+[![x86_64-glibc](https://img.shields.io/badge/x86__64-glibc-478061?style=badge&colorA=363a4f)](#)
 
 [![Build](https://img.shields.io/github/actions/workflow/status/sofijacom/void-package/build-workflows.yml?style=badge&label=BUILD&logo=githubactions&logoColor=white&colorA=363a4f)](https://github.com/sofijacom/void-package/actions)
 [![Build](https://img.shields.io/github/actions/workflow/status/sofijacom/void-package/update-template.yml?style=badge&label=UPDATE-TEMPLATE&logo=githubactions&logoColor=white&colorA=363a4f)](https://github.com/sofijacom/void-package/actions)
@@ -87,6 +87,7 @@ sudo xbps-install -S
 | perl-Crypt-Eksblowfish              | https://metacpan.org/pod/Crypt::Eksblowfish       | ✔️ |
 | perl-Device-SerialPort              | https://metacpan.org/pod/Device::SerialPort       | ✔️ |
 | perl-Net-MQTT                       | https://metacpan.org/pod/Net::MQTT                | ✔️ |
+| perl-Net-MQTT-Simple                | https://metacpan.org/pod/Net::MQTT::Simple         | ✔️ |
 | perl-Net-WebSocket-Server           | https://metacpan.org/pod/Net::WebSocket::Server   | ✔️ |
 | perl-Number-Bytes-Human             | https://metacpan.org/pod/Number::Bytes::Human     | ✔️ |
 | perl-Protocol-WebSocket             | https://metacpan.org/pod/perl::Protocol::WebSocket| ✔️ |
@@ -102,6 +103,7 @@ sudo xbps-install -S
 | Yandex-browser ( stable )           | https://repo.yandex.ru/                           | ✔️ |
 | YRadio-Qt ( Radio player )          | https://github.com/sofijacom/YRadio-Qt            | ✔️ |
 | Zen-browser ( stable )              | https://www.zen-browser.app/                      | ✔️ |
+| zig-0.17                            | https://ziglang.org/                              | 🔐 |
 | Zoneminder                          | https://github.com/ZoneMinder/zoneminder/         | ✔️ |
 
 ### TODO

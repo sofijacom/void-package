@@ -87,7 +87,8 @@ sudo xbps-install -S
 | perl-Crypt-Eksblowfish              | https://metacpan.org/pod/Crypt::Eksblowfish       | ✔️ |
 | perl-Device-SerialPort              | https://metacpan.org/pod/Device::SerialPort       | ✔️ |
 | perl-Net-MQTT                       | https://metacpan.org/pod/Net::MQTT                | ✔️ |
-| perl-Net-MQTT-Simple                | https://metacpan.org/pod/Net::MQTT::Simple         | ✔️ |
+| perl-Net-MQTT-Simple                | https://metacpan.org/pod/Net::MQTT::Simple        | ✔️ |
+| perl-Net-MQTT-Simple                | https://metacpan.org/pod/Net::MQTT                | ✔️ |
 | perl-Net-WebSocket-Server           | https://metacpan.org/pod/Net::WebSocket::Server   | ✔️ |
 | perl-Number-Bytes-Human             | https://metacpan.org/pod/Number::Bytes::Human     | ✔️ |
 | perl-Protocol-WebSocket             | https://metacpan.org/pod/perl::Protocol::WebSocket| ✔️ |

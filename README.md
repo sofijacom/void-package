@@ -102,6 +102,7 @@ sudo xbps-install -S
 | Yandex-browser ( stable )           | https://repo.yandex.ru/                           | ✔️ |
 | YRadio-Qt ( Radio player )          | https://github.com/sofijacom/YRadio-Qt            | ✔️ |
 | Zen-browser ( stable )              | https://www.zen-browser.app/                      | ✔️ |
+| zig-0.17                            | https://ziglang.org/                              | 🔐 |
 | Zoneminder                          | https://github.com/ZoneMinder/zoneminder/         | ✔️ |
 
 ### TODO

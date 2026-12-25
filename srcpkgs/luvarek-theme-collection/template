@@ -1,7 +1,7 @@
 # Template file for 'luvarek-theme-collection'
 pkgname=luvarek-theme-collection
 version=1.2.0
-revision=1
+revision=2
 # Data only: upstream's own "stage" command lays out every package, nothing
 # is compiled. Needs Python 3.9+ (standard library only).
 hostmakedepends="python3"
@@ -21,7 +21,8 @@ depends="luvarek-obsidian-icons>=${version}_${revision}
  luvarek-spectrum-theme>=${version}_${revision}
  luvarek-ember-theme>=${version}_${revision}
  luvarek-graphite-blue-theme>=${version}_${revision}
- luvarek-alpine-theme>=${version}_${revision}"
+ luvarek-alpine-theme>=${version}_${revision}
+ luvarek-artwork"
 short_desc="Additional global themes for the LUVAREK desktop (collection)"
 maintainer="Sofiya <sofija.p2018@gmail.com>"
 license="GPL-3.0-or-later, GPL-3.0-only, LGPL-2.1-or-later"
@@ -54,7 +55,7 @@ do_install() {
 	find ${stage} -type f -exec chmod 644 {} +
 	find ${stage} -type d -exec chmod 755 {} +
 
-	# The main package itself: the four original global profiles.
+	# The main package itself: documentation and the Essora Luvarek 01 profile.
 	cp -a ${stage}/luvarek-theme-collection/usr ${DESTDIR}/
 }
 
@@ -73,7 +74,7 @@ luvarek-obsidian-icons_package() {
 
 luvarek-obsidian-theme_package() {
 	short_desc="Luvarek Obsidian global and GTK3 theme"
-	depends="luvarek-obsidian-icons>=${version}_${revision}"
+	depends="luvarek-obsidian-icons>=${version}_${revision} luvarek-artwork"
 	pkg_install() {
 		_install_staged luvarek-obsidian-theme
 	}
@@ -81,7 +82,7 @@ luvarek-obsidian-theme_package() {
 
 luvarek-essora-mint-relaxed-theme_package() {
 	short_desc="Luvarek Essora Mint Relaxed global and GTK3 theme with icons"
-	depends="hicolor-icon-theme"
+	depends="hicolor-icon-theme luvarek-artwork"
 	pkg_install() {
 		_install_staged luvarek-essora-mint-relaxed-theme
 	}
@@ -89,7 +90,7 @@ luvarek-essora-mint-relaxed-theme_package() {
 
 luvarek-nordik-black-theme_package() {
 	short_desc="Luvarek Nordik Black global and GTK3 theme"
-	depends="luvarek-obsidian-icons>=${version}_${revision}"
+	depends="luvarek-obsidian-icons>=${version}_${revision} luvarek-artwork"
 	pkg_install() {
 		_install_staged luvarek-nordik-black-theme
 	}
@@ -97,14 +98,14 @@ luvarek-nordik-black-theme_package() {
 
 luvarek-nordik-light-theme_package() {
 	short_desc="Luvarek Nordik Light global and GTK3 theme"
-	depends="luvarek-obsidian-icons>=${version}_${revision}"
+	depends="luvarek-obsidian-icons>=${version}_${revision} luvarek-artwork"
 	pkg_install() {
 		_install_staged luvarek-nordik-light-theme
 	}
 }
 
-# Pink, Carbon, Yellow and Orange use the Luvarek-Essence-* cursors that
-# are shipped by luvarek-artwork.
+# Every theme of the collection uses the Luvarek-Essence-* cursors that are
+# shipped by luvarek-artwork, so they all depend on it.
 luvarek-pink-theme_package() {
 	short_desc="Luvarek Pink global theme and artwork"
 	depends="hicolor-icon-theme adwaita-icon-theme luvarek-artwork"

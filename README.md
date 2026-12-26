@@ -12,7 +12,7 @@
 [![Platform](https://img.shields.io/badge/platform-Void%20Linux-478061?logo=linux&colorA=363a4f)](#)
 [![x86_64-glibc](https://img.shields.io/badge/x86__64-glibc-478061?style=badge&colorA=363a4f)](#)
 
-[![Build](https://img.shields.io/github/actions/workflow/status/sofijacom/void-package/build-workflows.yml?style=badge&label=BUILD&logo=githubactions&logoColor=white&colorA=363a4f)](https://github.com/sofijacom/void-package/actions)
+[![Build](https://img.shields.io/github/actions/workflow/status/sofijacom/void-package/build-new-workflows.yml?style=badge&label=BUILD&logo=githubactions&logoColor=white&colorA=363a4f)](https://github.com/sofijacom/void-package/actions)
 [![Build](https://img.shields.io/github/actions/workflow/status/sofijacom/void-package/update-template.yml?style=badge&label=UPDATE-TEMPLATE&logo=githubactions&logoColor=white&colorA=363a4f)](https://github.com/sofijacom/void-package/actions)
 [![Updates](https://img.shields.io/github/actions/workflow/status/sofijacom/void-package/update-template.yml?style=badge&label=AUTO-UPDATE&logo=github&logoColor=white&colorA=363a4f)](https://github.com/sofijacom/void-package/actions)
 
@@ -76,6 +76,7 @@ sudo xbps-install -S
 | luvarek-desktop (desktop)           | https://github.com/josejp2424/luvarek-desktop     | ✔️ |
 | luvarek-essora-theme                | https://github.com/josejp2424/luvarek-desktop     | ✔️ |
 | luvarek-theme-creator               |https://github.com/josejp2424/Luvarek-Theme-Creator| ✔️ |
+| luvarek-theme-collection            | https://github.com/josejp2424/luvarek-themes      | ✔️ |
 | ly                                  | https://codeberg.org/fairyglade/ly                | ✔️ |
 | Microsoft-edge ( Web browser )      | https://github.com/NDViet/microsoft-edge-stable   | ✔️ |
 | Mullvad-browser                     | https://github.com/mullvad/mullvad-browser        | ✔️ |

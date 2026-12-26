@@ -2,60 +2,40 @@
 
 set -euo pipefail
 
-TPL="srcpkgs/yandex-browser/template"
-APP="yandex-browser"
-CHANNEL="stable"
-PACKAGES_URL="http://repo.yandex.ru/yandex-browser/deb/dists/stable/main/binary-amd64/Packages"
-URL="https://repo.yandex.ru/yandex-browser/deb/pool/main/y/yandex-browser-stable/"
-
-__dir="$(dirname "${BASH_SOURCE[0]}")"
+TPL="$(dirname "${BASH_SOURCE[0]}")/template"
+REPO="https://repo.yandex.ru/yandex-browser/deb"
 
 echo "### Checking for yandex-browser updates..."
 
-# Fetch latest version from the Yandex apt repository
-echo "Fetching package index from $PACKAGES_URL ..."
-LATEST_VERSION=$(curl -sL "$PACKAGES_URL" \
-  | awk '/^Package: yandex-browser-stable$/,/^$/' \
-  | awk '/^Version:/ { print $2; exit }')
+LATEST=$(curl -fsSL "$REPO/dists/stable/main/binary-amd64/Packages" \
+	| awk '/^Package: / { p = ($2 == "yandex-browser-stable") }
+	       p && /^Version: / { v = $2 }
+	       END { print v }')
 
-VERSION=${LATEST_VERSION#"v"}
-CUR_VERSION=$(grep -E '^version=' ${__dir}/template | cut -d= -f2)
-CUR_TIMESTAMP=$(grep -E '^timestamp=' ${__dir}/template | cut -d= -f2)
-CURRENT_VERSION=$(printf "%s-%s" "${CUR_VERSION}" "${CUR_TIMESTAMP}")
-
-printf "Latest version is: %s\nLatest built version is: %s\n" "${VERSION}" "${CURRENT_VERSION}"
-[ "${CURRENT_VERSION}" = "${VERSION}" ] && printf "No new version to release\n" && exit 0
-
-export TIMESTAMP=${VERSION##*-}
-export VERSION=${VERSION%-*}
-
-if [ -z "$VERSION" ]; then
-    echo "Error: Failed to fetch latest version."
-    exit 1
+if [[ ! $LATEST =~ ^[0-9.]+-[0-9]+$ ]]; then
+	echo "Error: unexpected version: '$LATEST'" >&2
+	exit 1
 fi
 
-if [ "$VERSION" = "$CURRENT_VERSION" ]; then
-    echo "No update required. Current version: $CURRENT_VERSION"
-    exit 0
+CURRENT="$(sed -n 's/^version=//p' "$TPL")-$(sed -n 's/^timestamp=//p' "$TPL")"
+echo "Latest: $LATEST, current: $CURRENT"
+
+if [ "$LATEST" = "$CURRENT" ]; then
+	echo "No new version to release"
+	exit 0
 fi
 
-echo "Update found: $CURRENT_VERSION -> $VERSION"
-
-DEB_URL="${URL}yandex-browser-${CHANNEL}_${VERSION}-1_amd64.deb"
+VERSION=${LATEST%-*}
+TIMESTAMP=${LATEST##*-}
+DEB_URL="$REPO/pool/main/y/yandex-browser-stable/yandex-browser-stable_${LATEST}_amd64.deb"
 
 echo "Calculating checksum..."
-CHK=$(curl -L -s "$DEB_URL" | sha256sum | awk '{print $1}')
+CHK=$(curl -fsSL "$DEB_URL" | sha256sum | awk '{print $1}')
 
-if [ -z "$CHK" ]; then
-    echo "Error: Failed to fetch checksum."
-    exit 1
-fi
+sed -i -e "s/^version=.*/version=$VERSION/" \
+	-e "s/^timestamp=.*/timestamp=$TIMESTAMP/" \
+	-e "s/^revision=.*/revision=1/" \
+	-e "s/^checksum=.*/checksum=$CHK/" "$TPL"
 
-echo "Checksum: $CHK"
-
-sed -i "s/^version=.*/version=$VERSION/" "$TPL"
-sed -i "s/^timestamp=.*/timestamp=$TIMESTAMP/" "$TPL"
-sed -i "s/^checksum=.*/checksum=$CHK/" "$TPL"
-
-echo "NEW_VERSION=$VERSION" >> $GITHUB_ENV
+echo "NEW_VERSION=$VERSION" >> "${GITHUB_ENV:-/dev/null}"
 echo "### Done! yandex-browser updated to $VERSION"

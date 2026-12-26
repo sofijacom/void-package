@@ -3,10 +3,10 @@
 pkgname=yandex-browser
 version=26.12.1.2530
 timestamp=1
-revision=1
+revision=2
 _channel=stable
 archs="x86_64"
-hostmakedepends="curl tar xz python3-html2text"
+hostmakedepends="tar xz"
 depends="gtk4 binutils liberation-fonts-ttf jq at-spi2-atk curl dbus expat libcups mesa nss squashfs-tools wget xdg-utils vulkan-loader libXcomposite"
 optdepends="speech-dispatcher gstreamer1"
 short_desc="Attempt at creating a safer, faster, and more stable browser"
@@ -16,11 +16,12 @@ homepage="https://browser.yandex.ru/"
 nostrip=yes
 restricted=yes
 lib32disabled=yes
+noshlibprovides=yes
+skiprdeps="/opt/yandex/browser/libqt5_shim.so /opt/yandex/browser/libqt6_shim.so"
 
 _baseUrl="https://repo.yandex.ru/yandex-browser/deb/pool/main/y/yandex-browser-stable"
-_filename="yandex-browser-${_channel}_${version}-1_amd64.deb"
+_filename="yandex-browser-${_channel}_${version}-${timestamp}_amd64.deb"
 _yandexUrl="${_baseUrl}/${_filename}"
-_licenseUrl="https://yandex.ru/legal/browser_agreement"
 
 distfiles="$_yandexUrl"
 checksum=224f0af420ba6133489c1f4b4708cfca4840409e5f7cd7aa42018002b6abc60e
@@ -46,9 +47,6 @@ do_install() {
 # Remove the Debian/Ubuntu crontab
 	 rm -rf ${DESTDIR}/etc/cron.daily
 	 rm -rf ${DESTDIR}/opt/yandex/browser/cron
-}
 
-post_install() {
-	 curl ${_licenseUrl} | html2text >> yandex-browser-eula.md
-	 vlicense yandex-browser-eula.md
+	vlicense "${FILESDIR}"/yandex-browser-eula.md
 }

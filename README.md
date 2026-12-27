@@ -8,7 +8,7 @@
 <!-- # 【 Unofficial package repository for Void Linux 】 -->
 
 ##### ⮞⮞【 `Unofficial package repository` 】⮜⮜
-
+<!--
 [![Platform](https://img.shields.io/badge/platform-Void%20Linux-478061?logo=linux&colorA=363a4f)](#)
 [![x86_64-glibc](https://img.shields.io/badge/x86__64-glibc-478061?style=badge&colorA=363a4f)](#)
 
@@ -22,6 +22,20 @@
 [![GitHub issues](https://img.shields.io/github/issues-raw/sofijacom/void-package?style=badge&label=Open%20Issues&logo=github&colorA=363a4f&colorB=purple)](#)
 [![GitHub closed issues](https://img.shields.io/github/issues-closed-raw/sofijacom/void-package?style=badge&label=Closed%20Issues&logo=github&colorA=363a4f&colorB=purple)](#)
 [![GitHub last commit (branch)](https://img.shields.io/github/last-commit/sofijacom/void-package/main?style=badge&label=Last%20Commit&logo=github&colorA=363a4f&colorB=purple)](#)
+-->
+
+![Platform](img/badges/platform.svg)
+![x86_64-glibc](img/badges/arch.svg)
+
+[![Build](https://github.com/sofijacom/void-package/actions/workflows/build-new-workflows.yml/badge.svg)](https://github.com/sofijacom/void-package/actions/workflows/build-new-workflows.yml)
+[![Update templates](https://github.com/sofijacom/void-package/actions/workflows/update-template.yml/badge.svg)](https://github.com/sofijacom/void-package/actions/workflows/update-templates.yml)
+
+[![License](img/badges/license.svg)](LICENSE)
+[![Contributors](img/badges/contrib.svg)](https://github.com/sofijacom/void-package/graphs/contributors)
+[![Release](img/badges/release.svg)](https://github.com/sofijacom/void-package/releases/)
+[![Open issues](img/badges/open.svg)](https://github.com/sofijacom/void-package/issues)
+[![Closed issues](img/badges/closed.svg)](https://github.com/sofijacom/void-package/issues?q=is%3Aissue+is%3Aclosed)
+[![Last commit](img/badges/commit.svg)](https://github.com/sofijacom/void-package/commits/main/)
 
 </div>
 

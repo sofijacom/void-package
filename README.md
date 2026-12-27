@@ -28,7 +28,7 @@
 ![x86_64-glibc](img/badges/arch.svg)
 
 [![Build](https://github.com/sofijacom/void-package/actions/workflows/build-new-workflows.yml/badge.svg)](https://github.com/sofijacom/void-package/actions/workflows/build-new-workflows.yml)
-[![Update templates](https://github.com/sofijacom/void-package/actions/workflows/update-template.yml/badge.svg)](https://github.com/sofijacom/void-package/actions/workflows/update-templates.yml)
+[![Update templates](https://github.com/sofijacom/void-package/actions/workflows/update-template.yml/badge.svg)](https://github.com/sofijacom/void-package/actions/workflows/update-template.yml)
 
 [![License](img/badges/license.svg)](LICENSE)
 [![Contributors](img/badges/contrib.svg)](https://github.com/sofijacom/void-package/graphs/contributors)

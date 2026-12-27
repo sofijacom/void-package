@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-REPO="thuutien/Conky-Manager-3"
+REPO="sofijacom/Conky-Manager-3"
 TPL="srcpkgs/conky-manager3/template"
 
 echo "### Checking for conky-manager3 updates..."

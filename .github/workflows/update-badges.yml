@@ -1,0 +1,60 @@
+name: Update badges
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # daily, 03:17 UTC
+  workflow_dispatch:        # manual "Run workflow" button
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-badges
+
+jobs:
+  badges:
+    runs-on: ubuntu-26.04 # ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+  - name: Download badges
+    run: |
+      mkdir -p img/badges
+      R="$GITHUB_REPOSITORY"
+      S=https://img.shields.io
+      C='colorA=363a4f'
+
+      get() {
+        tmp=$(mktemp)
+        if curl -fsS --max-time 30 --retry 3 --retry-all-errors -o "$tmp" "$2" &&
+           ! grep -qiE 'unable to|inaccessible|invalid|not found' "$tmp"; then
+          install -m 644 "$tmp" "img/badges/$1.svg"
+        else
+          echo "::warning::kept old $1 badge"
+        fi
+        rm -f "$tmp"
+      }
+
+      # Date of the newest commit that isn't a badge refresh
+      D=$(git log -1 --invert-grep --grep='^chore: refresh badges' --format=%cs | sed 's/-/--/g')
+
+      get platform "$S/badge/platform-Void%20Linux-478061?logo=linux&$C"
+      get arch     "$S/badge/x86__64-glibc-478061?$C"
+      get license  "$S/github/license/$R?label=License&$C&colorB=purple&logo=gitbook"
+      get contrib  "$S/github/contributors/$R?$C&colorB=purple&logo=github&label=Contributors"
+      get release  "$S/github/v/release/$R?logo=github&label=Release&$C&colorB=purple"
+      get open     "$S/github/issues-raw/$R?label=Open%20Issues&logo=github&$C&colorB=purple"
+      get closed   "$S/github/issues-closed-raw/$R?label=Closed%20Issues&logo=github&$C&colorB=purple"
+      get commit   "$S/badge/Last%20Commit-$D-purple?logo=github&$C"
+
+  - name: Commit if changed
+    run: |
+      git add img/badges
+      git diff --cached --quiet && exit 0
+      git config user.name "github-actions[bot]"
+      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      git commit -m "chore: refresh badges"
+      git pull --rebase
+      git push

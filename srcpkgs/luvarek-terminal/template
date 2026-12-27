@@ -1,0 +1,21 @@
+# Template file for 'luvarek-terminal'
+pkgname=luvarek-terminal
+version=1.0.4
+revision=1
+build_style=cmake
+# moc, uic and rcc for the application and for the bundled QTermWidget
+# (SearchBar.ui); pkg-config is used to find the optional libutf8proc.
+hostmakedepends="pkg-config qt6-base"
+# QTermWidget 2.1.0 (with Luvarek's history changes) is built in as a static
+# library by the project itself, so no qtermwidget package is needed.
+makedepends="qt6-base-devel libutf8proc-devel"
+short_desc="Native Qt6 terminal emulator for the LUVAREK desktop"
+maintainer="Sofiya <sofija.p2018@gmail.com>"
+# Application: GPL-3.0-only. Bundled QTermWidget: GPL-2.0-or-later with
+# LGPL-2.1-or-later and BSD-3-Clause files.
+license="GPL-3.0-only, GPL-2.0-or-later, LGPL-2.1-or-later, BSD-3-Clause"
+homepage="https://github.com/josejp2424/Luvarek-Terminal"
+distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
+checksum=f551d3c1718338b949bbc3fe13e26861ae647563e62d1bcaa303f1cbaff8c6a6
+# The archive unpacks into Luvarek-Terminal-${version}.
+wrksrc="Luvarek-Terminal-${version}"

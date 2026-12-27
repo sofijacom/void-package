@@ -1,7 +1,7 @@
 # Template file for 'conky-manager3'
 pkgname=conky-manager3
 version=3.5.2
-revision=1
+revision=2
 build_style=meson
 wrksrc="Conky-Manager-3-${version}"
 hostmakedepends="gettext-devel meson ninja pkg-config vala"
@@ -10,9 +10,9 @@ depends="ImageMagick conky p7zip rsync curl psmisc"
 short_desc="GUI for managing Conky configuration files (Vala/Meson rewrite)"
 maintainer="Sofiya <sofija.p2018@gmail.com>"
 license="GPL-3.0-or-later"
-homepage="https://github.com/thuutien/Conky-Manager-3"
-distfiles="https://github.com/thuutien/Conky-Manager-3/archive/refs/tags/v${version}.tar.gz"
-checksum=1a724db2201e9afdfd10b2086aa575a66c044d8e32c5d55424571a2a94d9a658
+homepage="https://github.com/sofijacom/Conky-Manager-3"
+distfiles="https://github.com/sofijacom/Conky-Manager-3/archive/refs/tags/v${version}.tar.gz"
+checksum=cf6dec6f49f779ea9ef9d6eb73b31389ea94ab1ee08511a7d0d2819e1a49d27c
 
 # Optional: If tests are not configured or require a graphical session, they can be disabled.
 # options="!check"

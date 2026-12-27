@@ -91,6 +91,7 @@ sudo xbps-install -S
 | luvarek-essora-theme                | https://github.com/josejp2424/luvarek-desktop     | ✔️ |
 | luvarek-theme-creator               |https://github.com/josejp2424/Luvarek-Theme-Creator| ✔️ |
 | luvarek-theme-collection            | https://github.com/josejp2424/luvarek-themes      | ✔️ |
+| luvarek-terminal                    | https://github.com/josejp2424/Luvarek-Terminal    | ✔️ |
 | ly                                  | https://codeberg.org/fairyglade/ly                | ✔️ |
 | Microsoft-edge ( Web browser )      | https://github.com/NDViet/microsoft-edge-stable   | ✔️ |
 | Mullvad-browser                     | https://github.com/mullvad/mullvad-browser        | ✔️ |

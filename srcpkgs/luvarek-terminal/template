@@ -8,7 +8,7 @@ build_style=cmake
 hostmakedepends="pkg-config qt6-base"
 # QTermWidget 2.1.0 (with Luvarek's history changes) is built in as a static
 # library by the project itself, so no qtermwidget package is needed.
-makedepends="qt6-base-devel libutf8proc-devel"
+makedepends="qt6-base-devel libutf8proc-devel zlib-devel"
 short_desc="Native Qt6 terminal emulator for the LUVAREK desktop"
 maintainer="Sofiya <sofija.p2018@gmail.com>"
 # Application: GPL-3.0-only. Bundled QTermWidget: GPL-2.0-or-later with

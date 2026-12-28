@@ -1,6 +1,6 @@
 # Template file for 'luvarek-terminal'
 pkgname=luvarek-terminal
-version=1.0.5
+version=1.0.6
 revision=1
 build_style=cmake
 # moc, uic and rcc for the application and for the bundled QTermWidget
@@ -16,6 +16,6 @@ maintainer="Sofiya <sofija.p2018@gmail.com>"
 license="GPL-3.0-only, GPL-2.0-or-later, LGPL-2.1-or-later, BSD-3-Clause"
 homepage="https://github.com/josejp2424/Luvarek-Terminal"
 distfiles="${homepage}/archive/refs/tags/v${version}.tar.gz"
-checksum=a2e657e2ec71faa58d270621760adf25284515ff1fa948e499ea1435213505fe
+checksum=a4dbc94ee47d988dfc5d215409bc264d470d0096ec34b886399dc8508d061d61
 # The archive unpacks into Luvarek-Terminal-${version}.
 wrksrc="Luvarek-Terminal-${version}"

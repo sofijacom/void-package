@@ -1,7 +1,7 @@
 # Template file for 'seamonkey'
 
 pkgname=seamonkey
-version=2.53.24
+version=2.53.25
 revision=1
 archs="x86_64"
 create_wrksrc=yes
@@ -11,7 +11,7 @@ license="MPL-2.0, GPL-2.0-or-later, LGPL-2.1-or-later"
 homepage="https://www.seamonkey-project.org/"
 changelog="https://archive.seamonkey-project.org/#releases/${version}/source/"
 distfiles="https://archive.seamonkey-project.org/releases/${version}/linux-x86_64/en-US/seamonkey-${version}.en-US.linux-x86_64.tar.bz2"
-checksum=63fbe1d0f5ca35bb228e47eb586a81c5787debfbc27a242129ea9e133429d82c
+checksum=e4990466e9f8a994ba822f77b063b1d26c23877a1ebf92e12dc4de3de4ff0d80
 nopie=yes
 
 do_install() {
